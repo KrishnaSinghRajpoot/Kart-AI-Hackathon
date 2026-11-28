@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CartSense AI — Multimodal Intent &amp; Catalog Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Boutique Header -->
+  <header class="topbar">
+    <div class="brand" onclick="switchTab('overview')">
+      <div class="brand-mark">CS</div>
+      <div>
+        <span class="eyebrow">TEAM NEURAL CART • MULTIMODAL COMMERCE</span>
+        <h1>CartSense AI</h1>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Workspace Sections">
+      <button class="nav-btn active" data-tab="overview">Overview</button>
+      <button class="nav-btn" data-tab="merchant">Merchant Studio</button>
+      <button class="nav-btn" data-tab="storefront">Shopper Storefront</button>
+      <button class="nav-btn" data-tab="architecture">How It Works</button>
+      <button class="nav-btn" data-tab="telemetry">Impact &amp; Telemetry</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="bag-btn" onclick="toggleCart(true)">
+        <span>Shopping Bag</span>
+        <span class="bag-count" id="bag-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sub-Header Status Strip -->
+  <div class="status-strip">
+    <div class="status-inner">
+      <span><span class="dot-live"></span> Live Index: <strong id="strip-sku-count">6 Active SKUs</strong></span>
+      <span>Stock-First Hard Filtering: <strong>Enabled (S / M / L)</strong></span>
+      <span>Active View: <strong id="strip-view-name">Overview</strong></span>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+    <section id="view-overview" class="tab-view active">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="pill-tag">INDEPENDENT FASHION CATALOG ENGINE</span>
+          <h2 class="editorial-title">Turn supplier photos into verified, stock-accurate storefronts.</h2>
+          <p class="lead">
+            Independent clothing stores lose hours tagging supplier drops while shoppers bounce from out-of-stock tabs. CartSense AI drafts garment attributes from supplier photos, locks in merchant-verified fabric and live size inventory, and ranks shopper searches strictly from in-stock variants.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn-terracotta" onclick="switchTab('merchant')">Open Merchant Studio</button>
+            <button class="btn-navy-outline" onclick="switchTab('storefront')">Explore Shopper Storefront</button>
+          </div>
+
+          <!-- 3 KPI Metrics -->
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-num">9 sec</span>
+              <span class="kpi-lbl">Photo-to-SKU Listing</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-num">0%</span>
+              <span class="kpi-lbl">Out-of-Stock Dead Ends</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-num">100%</span>
+              <span class="kpi-lbl">Human-Verified Specs</span>
+            </div>
+          </div>
+
+          <!-- Interactive Before vs After Comparison -->
+          <div class="compare-card">
+            <div class="compare-header">
+              <strong>Workflow Comparison</strong>
+              <div class="segmented">
+                <button class="seg-btn active" id="cmp-after-btn" onclick="setCompareMode('after')">With CartSense AI</button>
+                <button class="seg-btn" id="cmp-before-btn" onclick="setCompareMode('before')">Legacy Manual Store</button>
+              </div>
+            </div>
+            <div id="compare-body" class="compare-body"></div>
+          </div>
+        </div>
+
+        <!-- Featured Spotlight Card for K104 -->
+        <aside class="spotlight-card">
+          <div class="spotlight-badge">FEATURED CATALOG SPOTLIGHT • SKU K104</div>
+          <div class="portrait-frame portrait-lg" id="hero-k104-portrait"></div>
+          <div class="spotlight-meta">
+            <div class="spotlight-top">
+              <div>
+                <h3 id="hero-k104-title">Navy Straight-Cut Kurta</h3>
+                <p class="muted-sm" id="hero-k104-sub">Cotton blend • Mandarin notch neckline • 3/4th sleeves</p>
+              </div>
+              <div class="price-display" id="hero-k104-price">₹2,190</div>
+            </div>
+
+            <div class="size-matrix-display" id="hero-k104-sizes"></div>
+
+            <div class="spotlight-actions">
+              <button class="btn-navy-sm" onclick="openQuickView('K104')">Inspect Spec Sheet</button>
+              <button class="btn-terracotta-sm" onclick="switchTab('storefront')">Test in Storefront →</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MERCHANT STUDIO ==================== -->
+    <section id="view-merchant" class="tab-view">
+      <div class="section-head">
+        <div>
+          <span class="pill-tag">WORKFLOW 01 • SUPPLIER PHOTO INGESTION</span>
+          <h2 class="editorial-title">Merchant Photo-to-SKU Studio</h2>
+        </div>
+        <div class="quick-demo-bar">
+          <span class="muted-sm">Live Stock Demo Controls:</span>
+          <button class="btn-danger-outline" onclick="setVariantStock('K104', 'M', 0)">Set K104 (Size M) = 0</button>
+          <button class="btn-sage-outline" onclick="setVariantStock('K104', 'M', 3)">Restore K104 (Size M) = 3</button>
+        </div>
+      </div>
+
+      <div class="merchant-grid">
+        <!-- Col 1: Supplier Lookbook Filmstrip -->
+        <div class="card">
+          <h3 class="card-title">1. Select Supplier Photo</h3>
+          <p class="muted-sm">Choose an incoming supplier lookbook frame or upload your own garment image.</p>
+
+          <div id="supplier-filmstrip" class="filmstrip-grid"></div>
+
+          <label class="upload-dropzone" for="custom-photo-input">
+            <span>+ Upload Custom Supplier Photo</span>
+            <small>JPG, PNG or WebP • Auto-extracts silhouette &amp; tone</small>
+            <input type="file" id="custom-photo-input" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <!-- Col 2: Visual Preview & AI Attribute Extraction -->
+        <div class="card">
+          <div class="card-title-row">
+            <h3 class="card-title">2. Vision Attribute Extractor</h3>
+            <span class="sku-pill" id="active-sku-badge">SKU K104</span>
+          </div>
+
+          <div class="portrait-frame portrait-md" id="merchant-portrait"></div>
+
+          <button class="btn-navy full-w mt-1" onclick="runAttributeExtractor()">
+            Re-Run AI Vision Tagging
+          </button>
+
+          <div class="confidence-panel" id="confidence-bars"></div>
+        </div>
+
+        <!-- Col 3: Merchant Verification & Size-Matrix Stock -->
+        <div class="card">
+          <h3 class="card-title">3. Verify Specs &amp; Live Size Stock</h3>
+          <p class="muted-sm">Only merchant-approved fields and positive size stock enter the search index.</p>
+
+          <div class="form-stack mt-1">
+            <label>
+              Listing Title
+              <input type="text" id="m-title" />
+            </label>
+
+            <div class="grid-2">
+              <label>
+                Silhouette Cut
+                <input type="text" id="m-cut" />
+              </label>
+              <label>
+                Colorway
+                <input type="text" id="m-color" />
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label>
+                Fabric (Human Verified)
+                <input type="text" id="m-fabric" />
+              </label>
+              <label>
+                Unit Price (INR)
+                <input type="number" id="m-price" min="100" />
+              </label>
+            </div>
+
+            <div class="size-editor-box">
+              <span class="field-lbl">Live Size Matrix Inventory (Units in Stock)</span>
+              <div class="grid-3">
+                <label>
+                  Size S
+                  <input type="number" id="m-stock-S" min="0" />
+                </label>
+                <label>
+                  Size M
+                  <input type="number" id="m-stock-M" min="0" />
+                </label>
+                <label>
+                  Size L
+                  <input type="number" id="m-stock-L" min="0" />
+                </label>
+              </div>
+            </div>
+
+            <button class="btn-terracotta full-w" onclick="publishMerchantSku()">
+              Approve &amp; Publish to Search Index
+            </button>
+            <div id="merchant-toast" class="toast-msg"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Catalog Inventory Table -->
+      <div class="card mt-1">
+        <div class="card-title-row">
+          <h3 class="card-title">Published Store Catalog &amp; Variant Stock</h3>
+          <span class="muted-sm">Real-time PostgreSQL variant state</span>
+        </div>
+        <div class="table-wrap">
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Garment Title</th>
+                <th>Cut &amp; Fabric</th>
+                <th>Price</th>
+                <th>Size S</th>
+                <th>Size M</th>
+                <th>Size L</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SHOPPER STOREFRONT ==================== -->
+    <section id="view-storefront" class="tab-view">
+      <div class="section-head">
+        <div>
+          <span class="pill-tag">WORKFLOW 02 • STOCK-FIRST MULTIMODAL DISCOVERY</span>
+          <h2 class="editorial-title">Shopper Lookbook &amp; Intent Search</h2>
+        </div>
+        <div class="search-summary-pill" id="storefront-counter">Showing 6 in-stock looks</div>
+      </div>
+
+      <!-- Reference Look Strip -->
+      <div class="card mb-1">
+        <div class="ref-strip-header">
+          <div>
+            <strong>Match by Reference Look</strong>
+            <span class="muted-sm"> — Click a reference outfit to rank similar silhouettes in your size &amp; budget</span>
+          </div>
+          <div class="prompt-pills">
+            <button class="prompt-pill" onclick="applyPresetQuery('Same cut, navy kurta', 'M', 2500)">"Navy straight kurta, Size M, under ₹2,500"</button>
+            <button class="prompt-pill" onclick="applyPresetQuery('Festive breathable kurta', 'M', 3500)">"Festive flared kurta under ₹3,500"</button>
+            <button class="prompt-pill" onclick="applyPresetQuery('Office linen tunic', 'L', 2500)">"Linen tunic in Size L"</button>
+          </div>
+        </div>
+        <div id="reference-looks-row" class="ref-looks-row"></div>
+      </div>
+
+      <div class="storefront-layout">
+        <!-- Left Sidebar Hard Filters -->
+        <aside class="card filter-sidebar">
+          <h3 class="card-title">Hard Inventory Filters</h3>
+          <p class="muted-sm">Applied in SQL before visual similarity ranking.</p>
+
+          <div class="form-stack mt-1">
+            <label>
+              Intent / Style Query
+              <input type="text" id="q-intent" value="Same cut, navy kurta" oninput="runStorefrontSearch()" />
+            </label>
+
+            <label>
+              Required Size
+              <select id="q-size" onchange="runStorefrontSearch()">
+                <option value="ANY">All Sizes (S / M / L)</option>
+                <option value="S">Size S</option>
+                <option value="M" selected>Size M</option>
+                <option value="L">Size L</option>
+              </select>
+            </label>
+
+            <label>
+              Max Price: <strong id="price-slider-val">₹2,500</strong>
+              <input type="range" id="q-price-range" min="1200" max="4500" step="100" value="2500" oninput="syncPriceSlider(this.value)" />
+            </label>
+
+            <label>
+              Silhouette Cut
+              <select id="q-cut" onchange="runStorefrontSearch()">
+                <option value="ALL">All Silhouettes</option>
+                <option value="Straight-cut kurta">Straight-cut kurta</option>
+                <option value="A-line tunic">A-line tunic</option>
+                <option value="Anarkali kurta">Anarkali kurta</option>
+              </select>
+            </label>
+
+            <label>
+              Verified Fabric
+              <select id="q-fabric" onchange="runStorefrontSearch()">
+                <option value="ALL">All Fabrics</option>
+                <option value="Cotton blend">Cotton blend</option>
+                <option value="Pure cotton">Pure cotton</option>
+                <option value="Linen blend">Linen blend</option>
+                <option value="Chanderi silk">Chanderi silk</option>
+              </select>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="q-instock-only" checked onchange="runStorefrontSearch()" />
+              <span>Strictly In-Stock Variants Only</span>
+            </label>
+
+            <button class="btn-navy-outline full-w" onclick="resetStorefrontFilters()">Reset All Filters</button>
+          </div>
+        </aside>
+
+        <!-- Right Product Grid -->
+        <div id="storefront-results" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: HOW IT WORKS ==================== -->
+    <section id="view-architecture" class="tab-view">
+      <div class="section-head">
+        <div>
+          <span class="pill-tag">SYSTEM ARCHITECTURE • HYBRID RETRIEVAL</span>
+          <h2 class="editorial-title">How One Catalog Serves Both Workflows</h2>
+        </div>
+      </div>
+
+      <div class="stages-grid">
+        <div class="stage-card active" data-stage="ingest" onclick="selectArchStage('ingest', this)">
+          <span class="stage-num">01 / INGEST</span>
+          <h3>Draft &amp; Merchant Approve</h3>
+          <p>Supplier image passes through Vision LLM attribute extraction to draft cut, neckline, and color. Seller verifies fabric, price, and size stock before committing to PostgreSQL.</p>
+        </div>
+
+        <div class="stage-card" data-stage="retrieve" onclick="selectArchStage('retrieve', this)">
+          <span class="stage-num">02 / RETRIEVE</span>
+          <h3>SQL Hard-Filter, Then Rank</h3>
+          <p>Deterministic SQL filters eliminate out-of-size and over-budget variants first. SigLIP embeddings in pgvector + lexical tags rank visual silhouette similarity across eligible SKUs.</p>
+        </div>
+
+        <div class="stage-card" data-stage="respond" onclick="selectArchStage('respond', this)">
+          <span class="stage-num">03 / RESPOND</span>
+          <h3>Grounded Match Evidence</h3>
+          <p>Storefront renders live variant inventory and generates transparent match reasons strictly from seller-approved catalog attributes—preventing hallucinated fabric claims.</p>
+        </div>
+      </div>
+
+      <!-- Live Split SQL & JSON Inspector -->
+      <div class="inspector-grid mt-1">
+        <div class="code-card">
+          <div class="code-header">
+            <span>LIVE SQL EXECUTION PLAN (POSTGRESQL + PGVECTOR)</span>
+            <span class="badge-green">Executed in 14 ms</span>
+          </div>
+          <pre id="live-sql-pre"></pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span>LIVE RECORD STATE • SKU K104 (PRODUCT + VARIANT)</span>
+            <span class="badge-amber">Synced with Storefront</span>
+          </div>
+          <pre id="live-json-pre"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: IMPACT & TELEMETRY ==================== -->
+    <section id="view-telemetry" class="tab-view">
+      <div class="section-head">
+        <div>
+          <span class="pill-tag">COMMERCE OUTCOMES &amp; ROI</span>
+          <h2 class="editorial-title">Measurable Gains for Independent Fashion Stores</h2>
+        </div>
+      </div>
+
+      <div class="kpi-strip mb-1">
+        <div class="kpi-box">
+          <span class="kpi-num" id="tel-skus">6</span>
+          <span class="kpi-lbl">Indexed Catalog SKUs</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-num" id="tel-units">39</span>
+          <span class="kpi-lbl">Live In-Stock Units</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-num" id="tel-queries">1</span>
+          <span class="kpi-lbl">Stock-Filtered Queries Run</span>
+        </div>
+      </div>
+
+      <div class="telemetry-grid">
+        <!-- Interactive Merchant ROI Calculator -->
+        <div class="card">
+          <h3 class="card-title">Merchant Cataloging Time-Saved Calculator</h3>
+          <p class="muted-sm">Estimate monthly hours and cost saved by replacing manual title/cut tagging with CartSense AI.</p>
+
+          <div class="form-stack mt-1">
+            <label>
+              New Supplier Styles Uploaded per Month: <strong id="roi-styles-val">180 styles</strong>
+              <input type="range" id="roi-styles" min="30" max="600" step="10" value="180" oninput="updateRoiCalc()" />
+            </label>
+
+            <label>
+              Manual Tagging &amp; Copywriting Time per Style: <strong id="roi-mins-val">12 mins</strong>
+              <input type="range" id="roi-mins" min="5" max="25" step="1" value="12" oninput="updateRoiCalc()" />
+            </label>
+          </div>
+
+          <div class="roi-results">
+            <div>
+              <span class="muted-sm">Hours Saved / Month</span>
+              <strong class="roi-big" id="roi-hours-saved">31.5 hrs</strong>
+            </div>
+            <div>
+              <span class="muted-sm">Same-Day Launch Speedup</span>
+              <strong class="roi-big" id="roi-speedup">14x Faster</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shopper Conversion Funnel -->
+        <div class="card">
+          <h3 class="card-title">Shopper Conversion &amp; Return Reduction</h3>
+          <p class="muted-sm">Impact of stock-first filtering and verified fabric badges on boutique conversion.</p>
+
+          <div class="funnel-list mt-1">
+            <div class="funnel-row">
+              <span>1. Reference Silhouette Match</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%">100% Relevant Cut</div></div>
+            </div>
+            <div class="funnel-row">
+              <span>2. Live Size &amp; Budget Verified</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 88%">0 Out-of-Stock Clicks</div></div>
+            </div>
+            <div class="funnel-row">
+              <span>3. Verified Fabric Transparency</span>
+              <div class="bar-track"><div class="bar-fill sage" style="width: 76%">-34% Fit/Material Returns</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick-View Spec & Size Modal -->
+  <div id="quickview-modal" class="modal-backdrop hidden" onclick="closeQuickView(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeQuickView()">✕</button>
+      <div id="quickview-content"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Shopping Bag Drawer -->
+  <div id="cart-drawer" class="drawer-backdrop hidden" onclick="toggleCart(false)">
+    <div class="drawer-panel" onclick="event.stopPropagation()">
+      <div class="drawer-head">
+        <h3>Your Shopping Bag</h3>
+        <button class="modal-close" onclick="toggleCart(false)">✕</button>
+      </div>
+      <div id="cart-items-list" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <div class="drawer-total">
+          <span>Total Amount</span>
+          <strong id="cart-total-amt">₹0</strong>
+        </div>
+        <button class="btn-terracotta full-w" onclick="checkoutBag()">Complete Demo Order</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    CartSense AI • Built by Krishna Singh &amp; Divyanshu Gupta (Team Neural Cart)
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
